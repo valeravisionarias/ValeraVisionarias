@@ -477,7 +477,7 @@ h1,h2,h3,h4{font-weight:300;letter-spacing:-.01em}
 <div id="bld" class="bld"></div>
 <div id="tbl"><table><thead><tr><th data-s="n">Vivienda</th><th data-s="d">Dorm.</th><th data-s="u">Útil m²</th><th data-s="c">Construida m²</th><th data-s="o">Patio / terraza</th><th data-s="p">Precio</th></tr></thead><tbody id="tb"></tbody></table></div>
 <div class="key"><span><i style="background:var(--t1)"></i>1 dormitorio</span><span><i style="background:var(--t2)"></i>2 dormitorios</span><span><i style="background:var(--t3)"></i>3 dormitorios</span><span><i class="kvd"></i>Vendida</span><span>Precios sin IVA</span></div>
-<div class="dt" id="dt" aria-live="polite"><div class="pl"><span class="tg" id="dtag"></span><div class="tg2" id="dcmp"></div><figure class="sit" id="dsit"><img id="dkey" alt="Situación de la vivienda en la planta"><figcaption id="dkcap"></figcaption></figure><button type="button" class="zbtn" id="dzoom" aria-label="Ampliar el plano"><img id="dimg" alt="Plano de la vivienda"><span class="zh">Ampliar plano</span></button><div class="sello" aria-hidden="true">Vendida</div><div class="ori" id="dori"></div></div>
+<div class="dt" id="dt" aria-live="polite"><div class="pl"><span class="tg" id="dtag"></span><div class="tg2" id="dcmp"></div><figure class="sit" id="dsit"><img id="dkey" alt="Situación de la vivienda en la planta"><figcaption id="dkcap"></figcaption></figure><button type="button" class="zbtn" id="dzoom" aria-label="Ampliar el plano"><img id="dimg" alt="Plano de la vivienda"><span class="zh">Ampliar plano</span></button><div class="sello" aria-hidden="true"><span>Vendida</span></div><div class="ori" id="dori"></div></div>
 <div class="in"><div class="sub" id="dsub"></div><h3 id="dh"></h3>
 <div class="st" id="dst"></div>
 <div class="pr" id="dp"></div><a class="plk" href="#pago">Calcular el plan de pagos de esta vivienda</a>
@@ -632,7 +632,7 @@ var B={u:rep([56.25,74.4,74,68.9,56,63,65.5,65.25],8,59),c:rep([64.5,83,82.8,80.
 var F={u:rep([56.4,73.05,73.95,68.8,56,63,65.5,65.25],8,59),c:rep([64.3,81.5,82.8,80.75,64.5,71.8,74.5,73.5],8,66.75),t:rep([76.7,97.22,98.77,96.33,76.94,85.65,88.87,87.68],8,79.63),p:rep([220,258,258,225,220,220,225,225],8,220)};
 var U=[];
 /* Viviendas vendidas: añade aquí el código (planta + letra). 0 = baja, 1 = primera, 2 = segunda, 3 = tercera */
-var VENDIDAS=['1P','3E'];
+var VENDIDAS=['0F','0G','0H','1P','3E'];
 function add(f,l,d,u,c,t,o,p,pg){U.push({id:f+l,f:f,l:l,d:d,u:u,c:c,t:t,o:o,p:p,pg:pg,v:VENDIDAS.indexOf(f+l)>-1})}
 LET.forEach(function(l,i){add(0,l,D16[i],B.u[i],B.c[i],B.t[i],B.o[i],B.p[i],i+1)});
 [1,2].forEach(function(f){
@@ -703,7 +703,7 @@ function pick(id,scroll){
  var st=[[dsc(u.d).split(' ')[0],u.d==1?'dormitorio':'dormitorios'],[fmt(u.u,2)+' m²','Superficie útil'],[fmt(u.c,2)+' m²','Construida'],[fmt(u.t,2)+' m²','Con zonas comunes']];
  if(u.o)st.push([fmt(u.o,2)+' m²',u.f==0?'Patio privado':'Terraza privada']);
  $('#dst').innerHTML=st.map(function(s){return '<div><b>'+s[0]+'</b><small>'+s[1]+'</small></div>'}).join('');
- if(u.v){$('#dp').innerHTML='<span class="vdp big">Vendida</span><small class="vdt">Esta vivienda ya tiene propietario. Si te gusta su distribución, pregúntame por otras parecidas que siguen disponibles.</small>'}else{$('#dp').innerHTML=eur(u.p)+' €<small>+ IVA (10 %) = '+String(Math.round(u.p*1100)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' € con IVA · Garaje y trastero incluidos</small>';if(window.payU)window.payU(u)}
+ if(u.v){$('#dp').innerHTML='<span class="vdh">Vendida</span><small class="vdt">Esta vivienda ya tiene propietario. Si te gusta su distribución, pregúntame por otras parecidas que siguen disponibles.</small>'}else{$('#dp').innerHTML=eur(u.p)+' €<small>+ IVA (10 %) = '+String(Math.round(u.p*1100)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' € con IVA · Garaje y trastero incluidos</small>';if(window.payU)window.payU(u)}
  var same=U.filter(function(x){return x.l==u.l&&x.id!=u.id&&x.pg!==undefined&&((x.f>0&&u.f>0&&x.pg==u.pg)||(u.f==0&&0))});
  var ss=same.map(function(x){return '<button data-id="'+x.id+'">'+FN[x.f]+'</button>'}).join('');
  $('#dsame').innerHTML=ss?'Misma distribución en:'+ss:'';
@@ -1038,23 +1038,23 @@ button.tc{background:none;border:0;padding:0;text-align:left;font:inherit;color:
 /* 2026-11 · Vega Unión: texto justificado */
 .vega .big{font-size:clamp(20px,2.1vw,27px);line-height:1.45;text-align:justify;text-align-last:left;-webkit-hyphens:none;hyphens:none}
 .vega .big .nb{white-space:normal}
-/* 2026-12 · viviendas vendidas */
-.u.vd{background:#fff!important;border:1px solid var(--ink)!important;position:relative;overflow:hidden}
-.u.vd small{visibility:hidden}
-.u.vd b{margin-top:-10px}
-.u.vd::after{content:'VENDIDA';position:absolute;left:-40%;right:-40%;top:76%;transform:translateY(-50%) rotate(-24deg);background:var(--ink);color:#fff;font:600 8px/2 var(--sans);letter-spacing:.16em;text-align:center;pointer-events:none}
-.u.vd[aria-pressed=true]{background:var(--ink)!important}
-.u.vd[aria-pressed=true]::after{background:#fff;color:var(--ink)}
-.key i.kvd{background:#fff;border-color:var(--ink);position:relative;overflow:hidden}
-.key i.kvd::after{content:'';position:absolute;left:-4px;right:-4px;top:4px;height:4px;background:var(--ink);transform:rotate(-28deg)}
-.vdp{display:inline-block;background:var(--ink);color:#fff;font:600 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:6px 10px}
-.pr .vdp{color:#fff;align-self:flex-start;width:max-content}
-.pr small.vdt{text-transform:none;letter-spacing:.02em;font-size:13px;line-height:1.5;margin-top:10px}
-.vdp.big{font-size:clamp(18px,2.2vw,24px);font-weight:500;letter-spacing:.2em;padding:12px 20px}
+/* 2026-12 · viviendas vendidas (estilo de marca: negro, fino, sin adornos) */
+.u.vd{background:#fff!important;border:1px solid var(--ink)!important;color:var(--ink);box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px rgba(46,46,51,.25)}
+.u.vd b{font-weight:300}
+.u.vd small{color:var(--ink);text-transform:uppercase;letter-spacing:.12em;font-size:7.5px;margin-top:6px}
+.u.vd[aria-pressed=true]{background:var(--ink)!important;color:#fff;box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 4px rgba(255,255,255,.35)}
+.u.vd[aria-pressed=true] small{color:#ddd}
+.key i.kvd{background:#fff;border-color:var(--ink);box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3px rgba(46,46,51,.3)}
+.vdp{display:inline-block;border:1px solid var(--ink);color:var(--ink);font:400 9.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;padding:6px 9px 6px 11px}
 #tb tr.vd td{color:var(--mute)}
-#tb tr.vd td:first-child b{text-decoration:line-through;text-decoration-thickness:1px}
+#tb tr.vd td:first-child b{color:var(--mute)}
+.pr .vdh{font:300 clamp(34px,4.2vw,50px)/1 var(--sans);letter-spacing:.06em;color:var(--ink);text-transform:none}
+.pr small.vdt{text-transform:none;letter-spacing:.02em;font-size:13px;line-height:1.55;margin-top:12px;max-width:44ch}
 .dt .sello{display:none}
-.dt.vd .sello{display:block;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-14deg);border:3px solid var(--ink);color:var(--ink);background:rgba(255,255,255,.88);font:600 clamp(26px,4vw,44px)/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;padding:14px 22px 14px 30px;pointer-events:none;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px var(--ink)}
+.dt.vd #dimg{filter:grayscale(1);opacity:.28!important}
+.dt.vd .sello{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;pointer-events:none}
+.dt.vd .sello span{display:flex;align-items:center;gap:18px;background:#fff;padding:16px 26px;font:300 clamp(13px,1.4vw,16px)/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.dt.vd .sello span::before,.dt.vd .sello span::after{content:'';width:34px;height:1px;background:var(--ink)}
 .dt.vd .plk{display:none}
 </style>
 <div class="zv" id="zv" role="dialog" aria-modal="true" aria-label="Plano ampliado" hidden>
