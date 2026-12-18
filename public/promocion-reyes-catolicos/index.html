@@ -476,8 +476,8 @@ h1,h2,h3,h4{font-weight:300;letter-spacing:-.01em}
 <div class="vt"><button id="vb" aria-pressed="true">Edificio</button><button id="vl" aria-pressed="false">Lista</button></div>
 <div id="bld" class="bld"></div>
 <div id="tbl"><table><thead><tr><th data-s="n">Vivienda</th><th data-s="d">Dorm.</th><th data-s="u">Útil m²</th><th data-s="c">Construida m²</th><th data-s="o">Patio / terraza</th><th data-s="p">Precio</th></tr></thead><tbody id="tb"></tbody></table></div>
-<div class="key"><span><i style="background:var(--t1)"></i>1 dormitorio</span><span><i style="background:var(--t2)"></i>2 dormitorios</span><span><i style="background:var(--t3)"></i>3 dormitorios</span><span>Precios sin IVA</span></div>
-<div class="dt" id="dt" aria-live="polite"><div class="pl"><span class="tg" id="dtag"></span><div class="tg2" id="dcmp"></div><figure class="sit" id="dsit"><img id="dkey" alt="Situación de la vivienda en la planta"><figcaption id="dkcap"></figcaption></figure><button type="button" class="zbtn" id="dzoom" aria-label="Ampliar el plano"><img id="dimg" alt="Plano de la vivienda"><span class="zh">Ampliar plano</span></button><div class="ori" id="dori"></div></div>
+<div class="key"><span><i style="background:var(--t1)"></i>1 dormitorio</span><span><i style="background:var(--t2)"></i>2 dormitorios</span><span><i style="background:var(--t3)"></i>3 dormitorios</span><span><i class="kvd"></i>Vendida</span><span>Precios sin IVA</span></div>
+<div class="dt" id="dt" aria-live="polite"><div class="pl"><span class="tg" id="dtag"></span><div class="tg2" id="dcmp"></div><figure class="sit" id="dsit"><img id="dkey" alt="Situación de la vivienda en la planta"><figcaption id="dkcap"></figcaption></figure><button type="button" class="zbtn" id="dzoom" aria-label="Ampliar el plano"><img id="dimg" alt="Plano de la vivienda"><span class="zh">Ampliar plano</span></button><div class="sello" aria-hidden="true"><span>Vendida</span><small>Valera Visionarias</small></div><div class="ori" id="dori"></div></div>
 <div class="in"><div class="sub" id="dsub"></div><h3 id="dh"></h3>
 <div class="st" id="dst"></div>
 <div class="pr" id="dp"></div><a class="plk" href="#pago">Calcular el plan de pagos de esta vivienda</a>
@@ -565,7 +565,7 @@ function show(u){
  g('pys').textContent='Vivienda '+u.l+' · '+FN[u.f]+' · '+(u.d==1?'1 dormitorio':u.d+' dormitorios')+' · '+m2(u.u)+' m² útiles · '+f(u.p*100000)+' + IVA';
  g('pysel').value=u.id;
  g('pywa').href='https://wa.me/34617314584?text='+encodeURIComponent('Hola Laura, me gustaría que me explicaras el plan de pagos de la vivienda '+u.l+' de la '+FN[u.f].toLowerCase()+' de la promoción de Reyes Católicos con Joaquín Blume.')}
-window.payList=function(U){LIST=U;var sel=g('pysel'),h='';
+window.payList=function(U){U=U.filter(function(u){return !u.v});LIST=U;var sel=g('pysel'),h='';
  [0,1,2,3].forEach(function(fl){h+='<optgroup label="'+FN[fl]+'">'+U.filter(function(u){return u.f==fl}).map(function(u){return '<option value="'+u.id+'">'+u.l+' · '+dor(u.d)+' · '+m2(u.u)+' m² · '+f(u.p*100000).replace(',00','')+'</option>'}).join('')+'</optgroup>'});
  sel.innerHTML=h;sel.onchange=function(){for(var i=0;i<LIST.length;i++)if(LIST[i].id==sel.value){show(LIST[i]);break}}};
 window.payU=show;
@@ -631,7 +631,9 @@ var D16=rep([2,3,3,2,2,2,2,2],8,2);
 var B={u:rep([56.25,74.4,74,68.9,56,63,65.5,65.25],8,59),c:rep([64.5,83,82.8,80.75,64.5,71.8,74.5,73.5],8,66.75),t:rep([76.94,99.01,98.77,96.33,76.94,85.65,88.87,87.68],8,79.63),o:rep([0,7.35,7.35,15,26.3,17.45,36.15,11.75],8,4.5),p:rep([220,261,261,230,227,230,240,225],8,223)};
 var F={u:rep([56.4,73.05,73.95,68.8,56,63,65.5,65.25],8,59),c:rep([64.3,81.5,82.8,80.75,64.5,71.8,74.5,73.5],8,66.75),t:rep([76.7,97.22,98.77,96.33,76.94,85.65,88.87,87.68],8,79.63),p:rep([220,258,258,225,220,220,225,225],8,220)};
 var U=[];
-function add(f,l,d,u,c,t,o,p,pg){U.push({id:f+l,f:f,l:l,d:d,u:u,c:c,t:t,o:o,p:p,pg:pg})}
+/* Viviendas vendidas: añade aquí el código (planta + letra). 0 = baja, 1 = primera, 2 = segunda, 3 = tercera */
+var VENDIDAS=['0F','0G','0H','1P','3E'];
+function add(f,l,d,u,c,t,o,p,pg){U.push({id:f+l,f:f,l:l,d:d,u:u,c:c,t:t,o:o,p:p,pg:pg,v:VENDIDAS.indexOf(f+l)>-1})}
 LET.forEach(function(l,i){add(0,l,D16[i],B.u[i],B.c[i],B.t[i],B.o[i],B.p[i],i+1)});
 [1,2].forEach(function(f){
  LET.forEach(function(l,i){add(f,l,D16[i],F.u[i],F.c[i],F.t[i],0,F.p[i],17+i)});
@@ -652,15 +654,16 @@ function render(){
   var tl=$('.tl',row);
   U.filter(function(u){return u.f==f}).forEach(function(u,k){
    var b=document.createElement('button');b.className='u p0';b.style.animationDelay=(k*25)+'ms';b.dataset.d=u.d;b.dataset.id=u.id;
-   b.setAttribute('aria-pressed',sel==u.id);b.setAttribute('aria-label','Vivienda '+u.l+', '+FN[f]+', '+dsc(u.d)+', '+eur(u.p)+' euros');
-   b.innerHTML='<b>'+u.l+'</b><small>'+eur(u.p)+'</small>';
+   b.setAttribute('aria-pressed',sel==u.id);b.setAttribute('aria-label','Vivienda '+u.l+', '+FN[f]+', '+dsc(u.d)+(u.v?', vendida':', '+eur(u.p)+' euros'));
+   if(u.v)b.classList.add('vd');
+   b.innerHTML='<b>'+u.l+'</b><small>'+(u.v?'Vendida':eur(u.p))+'</small>';
    b.onclick=function(){pick(u.id,true)};tl.appendChild(b)});
   bld.appendChild(row)});
  filt();
 }
 function ok(u){return(!fl.d||u.d==fl.d)&&u.p<=fl.p&&(!fl.o||u.o>0)}
 function filt(){
- var n=0;$$('.u',bld).forEach(function(b){var u=byId[b.dataset.id],y=ok(u);b.classList.toggle('off',!y);if(y)n++});
+ var n=0;$$('.u',bld).forEach(function(b){var u=byId[b.dataset.id],y=ok(u);b.classList.toggle('off',!y);if(y&&!u.v)n++});
  $('#cn').textContent=n;$('#fpo').textContent='hasta '+eur(fl.p)+' €';
  tableRender();
 }
@@ -669,8 +672,8 @@ function tableRender(){
  var rows=U.filter(ok).slice().sort(function(a,b){var x,y;
   if(sortK=='n'){x=a.f*100+a.l.charCodeAt(0);y=b.f*100+b.l.charCodeAt(0)}else if(sortK=='o'){x=a.o;y=b.o}else{x=a[sortK];y=b[sortK]}
   return (x-y)*sortDir||(a.f-b.f)});
- $('#tb').innerHTML=rows.map(function(u){return '<tr class="r'+(sel==u.id?' on':'')+'" data-id="'+u.id+'" tabindex="0"><td><b style="font-family:var(--serif);font-size:19px;font-weight:500">'+u.l+'</b> · '+FN[u.f]+'</td><td>'+u.d+'</td><td>'+fmt(u.u,2)+'</td><td>'+fmt(u.c,2)+'</td><td>'+(u.o?fmt(u.o,2)+' m²':'—')+'</td><td><b style="font-weight:500">'+eur(u.p)+' €</b></td></tr>'}).join('')}
-$('#tb').addEventListener('click',function(e){var r=e.target.closest('tr');if(r)pick(r.dataset.id,true)});
+ $('#tb').innerHTML=rows.map(function(u){if(u.v)return '<tr class="r vd'+(sel==u.id?' on':'')+'" data-id="'+u.id+'" tabindex="0"><td><b style="font-family:var(--serif);font-size:19px;font-weight:500">'+u.l+'</b> · '+FN[u.f]+'</td><td>'+u.d+'</td><td>'+fmt(u.u,2)+'</td><td>'+fmt(u.c,2)+'</td><td>'+(u.o?fmt(u.o,2)+' m²':'—')+'</td><td><span class="vdp">Vendida</span></td></tr>';return '<tr class="r'+(sel==u.id?' on':'')+'" data-id="'+u.id+'" tabindex="0"><td><b style="font-family:var(--serif);font-size:19px;font-weight:500">'+u.l+'</b> · '+FN[u.f]+'</td><td>'+u.d+'</td><td>'+fmt(u.u,2)+'</td><td>'+fmt(u.c,2)+'</td><td>'+(u.o?fmt(u.o,2)+' m²':'—')+'</td><td><b style="font-weight:500">'+eur(u.p)+' €</b></td></tr>'}).join('')}
+$('#tb').addEventListener('click',function(e){var r=e.target.closest('tr');if(r&&r.dataset.id)pick(r.dataset.id,true)});
 $('#tb').addEventListener('keydown',function(e){if(e.key=='Enter'){var r=e.target.closest('tr');if(r)pick(r.dataset.id,true)}});
 $$('#tbl th').forEach(function(th){th.onclick=function(){var k=th.dataset.s;if(sortK==k)sortDir*=-1;else{sortK=k;sortDir=1}tableRender()}});
 function seg(id,cb){$$('#'+id+' button').forEach(function(b){b.onclick=function(){$$('#'+id+' button').forEach(function(x){x.setAttribute('aria-pressed',x==b&&(id!='fo'||b.getAttribute('aria-pressed')!='true'))});cb(b)}})}
@@ -686,7 +689,7 @@ function phi(pg){return NG1.indexOf(pg)>-1?205:NG3.indexOf(pg)>-1?25:295}
 var W8=['norte','noreste','este','sureste','sur','suroeste','oeste','noroeste'];
 function wind(b){b=((b%360)+360)%360;var w=W8[Math.round(b/45)%8];return w.charAt(0).toUpperCase()+w.slice(1)}
 function pick(id,scroll){
- var u=byId[id];if(!u)return;sel=id;
+ var u=byId[id];if(!u)return;sel=id;$('#dt').classList.toggle('vd',!!u.v);$('#dwa').textContent=u.v?'Preguntar por otras parecidas':'Me interesa esta vivienda';
  $$('.u',bld).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.id==id)});
  $$('#tb tr').forEach(function(r){r.classList.toggle('on',r.dataset.id==id)});
  var img=$('#dimg');img.style.opacity=0;
@@ -695,17 +698,17 @@ function pick(id,scroll){
  var ph=phi(u.pg),pr=Math.PI*ph/180,lx=(25+31*Math.sin(pr)).toFixed(1),ly=(25-31*Math.cos(pr)).toFixed(1);
  $('#dcmp').innerHTML='<svg class="cmp" viewBox="-10 -10 70 70" role="img" aria-label="Norte"><circle cx="25" cy="25" r="22" fill="none" stroke="#cfcac3"/><g transform="rotate('+ph+' 25 25)"><path d="M25 6 L33 32 L25 27 L17 32Z" fill="#2e2e33"/></g><text x="'+lx+'" y="'+ly+'" text-anchor="middle" dominant-baseline="central" font-size="10" font-family="Outfit,sans-serif" fill="#2e2e33">N</text></svg>';
  $('#dori').innerHTML='<span>Orientación:</span><span>lado inferior del plano <b>'+wind(180-ph)+'</b></span><span>lado superior <b>'+wind(-ph)+'</b></span>';
- $('#dsub').textContent=FN[u.f]+' · '+dsc(u.d);
+ $('#dsub').textContent=FN[u.f]+' · '+dsc(u.d)+(u.v?' · Vendida':'');
  $('#dh').textContent='Vivienda '+u.l;
  var st=[[dsc(u.d).split(' ')[0],u.d==1?'dormitorio':'dormitorios'],[fmt(u.u,2)+' m²','Superficie útil'],[fmt(u.c,2)+' m²','Construida'],[fmt(u.t,2)+' m²','Con zonas comunes']];
  if(u.o)st.push([fmt(u.o,2)+' m²',u.f==0?'Patio privado':'Terraza privada']);
  $('#dst').innerHTML=st.map(function(s){return '<div><b>'+s[0]+'</b><small>'+s[1]+'</small></div>'}).join('');
- $('#dp').innerHTML=eur(u.p)+' €<small>+ IVA (10 %) = '+String(Math.round(u.p*1100)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' € con IVA · Garaje y trastero incluidos</small>';if(window.payU)window.payU(u);
+ if(u.v){$('#dp').innerHTML='<span class="vdh">Vendida</span><small class="vdt">Esta vivienda ya tiene propietario. Si te gusta su distribución, pregúntame por otras parecidas que siguen disponibles.</small>'}else{$('#dp').innerHTML=eur(u.p)+' €<small>+ IVA (10 %) = '+String(Math.round(u.p*1100)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' € con IVA · Garaje y trastero incluidos</small>';if(window.payU)window.payU(u)}
  var same=U.filter(function(x){return x.l==u.l&&x.id!=u.id&&x.pg!==undefined&&((x.f>0&&u.f>0&&x.pg==u.pg)||(u.f==0&&0))});
  var ss=same.map(function(x){return '<button data-id="'+x.id+'">'+FN[x.f]+'</button>'}).join('');
  $('#dsame').innerHTML=ss?'Misma distribución en:'+ss:'';
  $$('#dsame button').forEach(function(b){b.onclick=function(){pick(b.dataset.id)}});
- $('#dwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola Laura, me interesa la vivienda '+u.l+' de la '+FN[u.f].toLowerCase()+' ('+dsc(u.d)+', '+fmt(u.u,2)+' m² útiles) de la promoción de Reyes Católicos con Joaquín Blume. ¿Podemos hablar?');
+ $('#dwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(u.v?'Hola Laura, he visto que la vivienda '+u.l+' de la '+FN[u.f].toLowerCase()+' de la promoción de Reyes Católicos con Joaquín Blume ya está vendida. ¿Quedan otras parecidas disponibles?':'Hola Laura, me interesa la vivienda '+u.l+' de la '+FN[u.f].toLowerCase()+' ('+dsc(u.d)+', '+fmt(u.u,2)+' m² útiles) de la promoción de Reyes Católicos con Joaquín Blume. ¿Podemos hablar?');
  if(scroll){var d=$('#dt');var r=d.getBoundingClientRect();if(r.top>innerHeight*.55||r.bottom<0)d.scrollIntoView({behavior:'smooth',block:'start'})}
 }
 function step(dlt){var list=U.filter(ok);if(!list.length)return;var i=list.findIndex(function(x){return x.id==sel});i=(i+dlt+list.length)%list.length;pick(list[i].id)}
@@ -1035,6 +1038,26 @@ button.tc{background:none;border:0;padding:0;text-align:left;font:inherit;color:
 /* 2026-11 · Vega Unión: texto justificado */
 .vega .big{font-size:clamp(20px,2.1vw,27px);line-height:1.45;text-align:justify;text-align-last:left;-webkit-hyphens:none;hyphens:none}
 .vega .big .nb{white-space:normal}
+/* 2026-12 · viviendas vendidas (estilo de marca: tinta, blanco, Outfit fina) */
+.u.vd{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff}
+.u.vd::before{content:'';position:absolute;inset:3px;border:1px solid rgba(255,255,255,.28);pointer-events:none}
+.u.vd b{font-weight:300}
+.u.vd small{color:#fff;font-size:clamp(6.5px,.75vw,8px);letter-spacing:.06em;white-space:nowrap;text-transform:uppercase;font-weight:500;margin-top:5px}
+.u.vd::before{inset:2px}
+.u.vd[aria-pressed=true]{outline:1px solid var(--ink);outline-offset:3px}
+.key i.kvd{background:var(--ink);border-color:var(--ink)}
+.vdp{font:300 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
+.vdp::before{content:'';display:inline-block;width:14px;height:1px;background:var(--ink);vertical-align:middle;margin-right:8px}
+#tb tr.vd td{color:var(--mute)}
+#tb tr.vd td:first-child b{color:var(--mute)}
+.pr .vdh{font:300 clamp(34px,4.4vw,52px)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.pr small.vdt{text-transform:none;letter-spacing:.02em;font-size:13px;line-height:1.55;margin-top:12px;max-width:42ch}
+.dt .sello{display:none}
+.dt.vd .pl img#dimg{opacity:.32!important;filter:grayscale(1)}
+.dt.vd .sello{display:flex;flex-direction:column;align-items:center;gap:10px;position:absolute;left:26px;right:26px;top:58%;transform:translateY(-50%);padding:26px 10px;background:rgba(255,255,255,.9);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);pointer-events:none;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.dt.vd .sello span{font:200 clamp(28px,4vw,46px)/1 var(--sans);letter-spacing:.5em;margin-right:-.5em;text-transform:uppercase;color:var(--ink)}
+.dt.vd .sello small{font:400 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.dt.vd .plk{display:none}
 </style>
 <div class="zv" id="zv" role="dialog" aria-modal="true" aria-label="Plano ampliado" hidden>
 <div class="zbar"><span id="zt"></span><div class="zctl"><button type="button" class="pill" id="zo" aria-label="Alejar">−</button><button type="button" class="pill" id="zi" aria-label="Acercar">+</button><button type="button" class="pill fill" id="zx">Cerrar</button></div></div>
